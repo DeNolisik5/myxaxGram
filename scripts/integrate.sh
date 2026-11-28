@@ -97,11 +97,21 @@ python3 - "$DST_MAIN" <<'PY'
 import pathlib, sys
 root = pathlib.Path(sys.argv[1])
 repls = {
+    'org.telegram.messenger.NotificationCenter.pluginIsNotResponding': '9001',
+    'org.telegram.messenger.NotificationCenter.pluginSettingsRegistered': '9002',
+    'org.telegram.messenger.NotificationCenter.pluginSettingsUnregistered': '9003',
+    'org.telegram.messenger.NotificationCenter.pluginsUpdated': '9004',
+    'org.telegram.messenger.NotificationCenter.pluginMenuItemsUpdated': '9005',
     'NotificationCenter.pluginIsNotResponding': '9001',
     'NotificationCenter.pluginSettingsRegistered': '9002',
     'NotificationCenter.pluginSettingsUnregistered': '9003',
     'NotificationCenter.pluginsUpdated': '9004',
     'NotificationCenter.pluginMenuItemsUpdated': '9005',
+    'org.telegram.messenger.9001': '9001',
+    'org.telegram.messenger.9002': '9002',
+    'org.telegram.messenger.9003': '9003',
+    'org.telegram.messenger.9004': '9004',
+    'org.telegram.messenger.9005': '9005',
 }
 for p in root.rglob('*.java'):
     text = p.read_text(encoding='utf-8', errors='replace')

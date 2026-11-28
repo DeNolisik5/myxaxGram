@@ -62,6 +62,18 @@ mkdir -p "$DST_MAIN/java/app" "$DST_MAIN/java/com/exteragram/messenger"
 rm -rf "$DST_MAIN/java/app/exteraless"
 cp -R "$EL_MAIN/java/app/exteraless" "$DST_MAIN/java/app/exteraless"
 
+# Keep only plugin-engine-related exteraless packages. The rest of exteraless
+# (camera, speech/vosk, shortcuts, settings, links, ai, drawer, ...) depends on
+# NagramX/Nekogram internals not present in Cherrygram.
+find "$DST_MAIN/java/app/exteraless" -mindepth 1 -maxdepth 1 -type d \
+    ! -name plugins ! -name player ! -name utils ! -name debug \
+    -exec rm -rf {} +
+# Keep only the specific helper files referenced by plugin core.
+find "$DST_MAIN/java/app/exteraless/player" -type f ! -name 'PlayerColors.java' -delete
+find "$DST_MAIN/java/app/exteraless/utils" -type f ! -name 'MarkdownUtils.java' -delete
+find "$DST_MAIN/java/app/exteraless/debug" -type f ! -name 'PluginToggleTrace.java' -delete
+find "$DST_MAIN/java/app/exteraless/player" "$DST_MAIN/java/app/exteraless/utils" "$DST_MAIN/java/app/exteraless/debug" -type d -empty -delete
+
 rm -rf "$DST_MAIN/java/com/exteragram/messenger/plugins"
 cp -R "$EL_MAIN/java/com/exteragram/messenger/plugins" \
       "$DST_MAIN/java/com/exteragram/messenger/plugins"
@@ -73,8 +85,8 @@ cp "$EL_MAIN/java/com/exteragram/messenger/preferences/BasePreferencesActivity.j
 rm -rf "$DST_MAIN/python"
 cp -R "$EL_MAIN/python" "$DST_MAIN/python"
 
-# Optional subsystems that drag in the whole exteraless app: drawer/menu
-# injection and the AI code review. The plugin core does not need them.
+# Optional subsystems that drag in NagramX-only deps: drawer/menu injection
+# and AI code review. The plugin core does not need them.
 rm -rf "$DST_MAIN/java/app/exteraless/plugins/menus"
 rm -f  "$DST_MAIN/java/app/exteraless/plugins/ui/components/PluginAiReview.java" \
        "$DST_MAIN/java/app/exteraless/plugins/ui/components/PluginReviewTools.java"

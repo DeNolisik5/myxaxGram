@@ -56,7 +56,7 @@ public class CameraXController {
     public boolean isExposureCompensationSupported() { return false; }
     public void setExposureCompensation(float value) {}
     public void focusToPoint(int x, int y, boolean animate) {}
-    public Size getPreviewSize() { return new Size(1280, 720); }
+    public org.telegram.messenger.camera.Size getPreviewSize() { return new org.telegram.messenger.camera.Size(1280, 720); }
     public void recordVideo(File path, boolean mirrorThumb, Object onStop) {}
     public void stopVideoRecording(boolean abandon) {}
     public void takePicture(File file, Runnable onTake) { if (onTake != null) onTake.run(); }
@@ -90,12 +90,9 @@ public class CameraXController {
     public void setOnError(Object l) {}
     public void setLiquidGlassBackground(Object a, Object b) {}
     public boolean isCamera60Fps() { return false; }
-    public void scaleZoom(float scale) {}
-    public void prepareForCameraChange() {}
     public void destroy() {}
     public void bindCamera(Object c) {}
     public boolean isWaitingForCamera() { return false; }
-    public void loadCameraXSizes() {}
     public void checkFlash(Object v) {}
     public void render(int a) {}
     public void cancel() {}
@@ -106,8 +103,7 @@ public class CameraXController {
     public int getNextFrameDelayMs() { return 16; }
     public int getCameraXFpsRange() { return 30; }
     public int getCameraEffect() { return 0; }
-    public float getMainExposureValue() { return 0f; }
-    public android.util.Size getDisplaySize() { return new android.util.Size(1280,720); }
+    public org.telegram.messenger.camera.Size getDisplaySize() { return new org.telegram.messenger.camera.Size(1280,720); }
     public int getDisplayOrientation() { return 0; }
     public java.util.List<android.util.Size> getAvailableVideoSizes() { return new java.util.ArrayList<>(); }
     public void closeCamera() {}

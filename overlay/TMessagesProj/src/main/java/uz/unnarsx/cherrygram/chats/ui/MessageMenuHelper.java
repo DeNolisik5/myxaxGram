@@ -96,5 +96,6 @@ public class MessageMenuHelper {
             super(context);
         }
         public void setMaxWidth(int maxWidth) {}
+        public void setMaxHeight(int maxHeight) {}
     }
 }

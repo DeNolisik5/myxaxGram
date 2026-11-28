@@ -88,7 +88,7 @@ object Extra {
     val Name_ArrTwo6: Array<String> = emptyArray()
 
     @JvmStatic
-    fun getProfileDC(fragment: Any?, user: Any?, chat: Any?): String = ""
+    fun getProfileDC(fragment: Any?, user: Any?, chat: Any?): StringBuilder = StringBuilder()
 
     @JvmStatic
     fun getRegistrationDate(fragment: Any?, userId: Long, chatId: Long): String = ""

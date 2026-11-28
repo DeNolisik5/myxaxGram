@@ -9,7 +9,7 @@ public class CameraXDualSource {
 
     public CameraXDualSource(Context context, boolean frontface) {}
 
-    public static int estimateDisplaySize() { return 720; }
+    public static org.telegram.messenger.camera.Size estimateDisplaySize() { return new org.telegram.messenger.camera.Size(720, 1280); }
 
     public static boolean isDualSupported(Context context) { return false; }
 
@@ -18,11 +18,9 @@ public class CameraXDualSource {
     public void close() {}
 
     public static class Session extends org.telegram.messenger.camera.CameraSessionWrapper {
-        public Session() { super(null); }
-        public Size getResolution() { return new Size(720, 1280); }
-        @Override
-        public android.util.Size getDisplaySize() { return new Size(720, 1280); }
-        @Override
+        public Session() { super(); }
+        public android.util.Size getResolution() { return new android.util.Size(720, 1280); }
+        public org.telegram.messenger.camera.Size getDisplaySize() { return new org.telegram.messenger.camera.Size(720, 1280); }
         public void destroy(boolean async, Runnable before, Runnable after) { if (after != null) after.run(); }
         public void close() {}
     }
@@ -34,6 +32,6 @@ public class CameraXDualSource {
     public uz.unnarsx.cherrygram.camera.CameraXController getController() { return null; }
     public void release() {}
     public void setMainFront(boolean front) {}
-    public interface OpenCallback { void onOpen(Object session); }
+    public interface OpenCallback { void onOpen(Session session); }
     public Session open(boolean front, SurfaceTexture surfaceTexture, OpenCallback callback) { return null; }
 }

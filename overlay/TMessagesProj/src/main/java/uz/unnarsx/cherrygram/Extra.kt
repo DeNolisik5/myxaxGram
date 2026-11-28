@@ -49,6 +49,9 @@ object Extra {
     val SMS_ARRAY: Array<String> = emptyArray()
 
     @JvmField
+    val SMS_HASH: String = ""
+
+    @JvmField
     val XName_Arr: Array<String> = emptyArray()
 
     @JvmField

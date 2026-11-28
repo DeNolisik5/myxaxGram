@@ -411,6 +411,25 @@ sub_once(
     "    public app.exteraless.plugins.models.SettingItem settingItem;\n",
 )
 
+# Replace exteraless-only NotificationCenter constants in plugin code.
+NC_REPLS = {
+    'NotificationCenter.pluginIsNotResponding': '9001',
+    'NotificationCenter.pluginSettingsRegistered': '9002',
+    'NotificationCenter.pluginSettingsUnregistered': '9003',
+    'NotificationCenter.pluginsUpdated': '9004',
+    'NotificationCenter.pluginMenuItemsUpdated': '9005',
+}
+for jpath in ROOT.rglob('*.java'):
+    jtext = jpath.read_text(encoding='utf-8', errors='replace')
+    jnew = jtext
+    for k, v in NC_REPLS.items():
+        jnew = jnew.replace(k, v)
+    if jnew != jtext:
+        jpath.write_text(jnew, encoding='utf-8')
+        rel = str(jpath.relative_to(ROOT))
+        if rel not in changed:
+            changed.append(rel)
+
 print("patched files:")
 for rel in changed:
     print(f"  {rel}")

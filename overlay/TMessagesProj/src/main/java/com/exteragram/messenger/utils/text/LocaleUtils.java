@@ -94,6 +94,10 @@ public final class LocaleUtils {
         return formatWithHTMLURLs(formatted);
     }
 
+    public static CharSequence formatWithHTMLURLs(CharSequence text) {
+        return formatWithHtmlURLs(text);
+    }
+
     public static CharSequence formatWithHtmlURLs(CharSequence text) {
         if (TextUtils.isEmpty(text)) {
             return text;

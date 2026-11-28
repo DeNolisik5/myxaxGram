@@ -59,6 +59,9 @@ public class MessageMenuHelper {
     public void drawCopyInChat(Canvas canvas, View view) {
     }
 
+    public void checkBlur(Activity activity, boolean b1, boolean b2, float r) {}
+    public void checkBlur(Activity activity, boolean b1, boolean b2, float r, boolean b3) {}
+
     public void createMenu(ChatActivity fragment, View cell, ChatScrimPopupContainerLayout scrimPopupContainerLayout,
                            ReactionsContainerLayout reactionsLayout, MessageObject messageObject,
                            ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout) {
@@ -92,5 +95,6 @@ public class MessageMenuHelper {
         public MaxHeightLinearLayout(Context context) {
             super(context);
         }
+        public void setMaxWidth(int maxWidth) {}
     }
 }

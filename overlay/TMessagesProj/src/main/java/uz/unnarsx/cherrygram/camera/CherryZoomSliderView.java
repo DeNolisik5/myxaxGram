@@ -7,6 +7,8 @@ import org.telegram.ui.ActionBar.Theme;
 
 /** Stub for a class missing from the public Cherrygram source at the pinned commit. */
 public class CherryZoomSliderView extends FrameLayout {
+    public static class ZoomController {}
+
     public CherryZoomSliderView(Context context, Theme.ResourcesProvider resourcesProvider, boolean b) {
         super(context);
     }

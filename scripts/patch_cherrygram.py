@@ -410,6 +410,18 @@ sub_once(
     "    public boolean hideDivider;\n"
     "    public app.exteraless.plugins.models.SettingItem settingItem;\n",
 )
+sub_once(
+    "TMessagesProj/src/main/java/org/telegram/ui/Components/UItem.java",
+    "public class UItem extends AdapterWithDiffUtils.Item {",
+    "public class UItem extends AdapterWithDiffUtils.Item {\n\n"
+    "    public UItem copy() {\n"
+    "        try {\n"
+    "            return (UItem) super.clone();\n"
+    "        } catch (Exception e) {\n"
+    "            return this;\n"
+    "        }\n"
+    "    }",
+)
 
 # Replace exteraless-only NotificationCenter constants in plugin code.
 NC_REPLS = {
@@ -418,6 +430,8 @@ NC_REPLS = {
     'NotificationCenter.pluginSettingsUnregistered': '9003',
     'NotificationCenter.pluginsUpdated': '9004',
     'NotificationCenter.pluginMenuItemsUpdated': '9005',
+    'view.beginPluginUnreadBadge();': 'try { ((Object)view).getClass().getMethod("beginPluginUnreadBadge").invoke(view); } catch (Throwable ignore) {}',
+    'view.endPluginUnreadBadge();': 'try { ((Object)view).getClass().getMethod("endPluginUnreadBadge").invoke(view); } catch (Throwable ignore) {}',
 }
 for jpath in ROOT.rglob('*.java'):
     jtext = jpath.read_text(encoding='utf-8', errors='replace')

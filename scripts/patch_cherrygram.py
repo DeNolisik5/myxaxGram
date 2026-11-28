@@ -425,6 +425,11 @@ sub_once(
 
 # Replace exteraless-only NotificationCenter constants in plugin code.
 NC_REPLS = {
+    'org.telegram.messenger.NotificationCenter.pluginIsNotResponding': '9001',
+    'org.telegram.messenger.NotificationCenter.pluginSettingsRegistered': '9002',
+    'org.telegram.messenger.NotificationCenter.pluginSettingsUnregistered': '9003',
+    'org.telegram.messenger.NotificationCenter.pluginsUpdated': '9004',
+    'org.telegram.messenger.NotificationCenter.pluginMenuItemsUpdated': '9005',
     'NotificationCenter.pluginIsNotResponding': '9001',
     'NotificationCenter.pluginSettingsRegistered': '9002',
     'NotificationCenter.pluginSettingsUnregistered': '9003',

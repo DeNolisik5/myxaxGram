@@ -95,4 +95,10 @@ object Extra {
 
     @JvmStatic
     fun addBirthdayToCalendar(activity: Any?, userId: Long) {}
+
+    @JvmStatic
+    fun getAppID(): Int = 4
+
+    @JvmStatic
+    fun getAppHash(): String = "014b35b6184100b085b0d0572f9b5103"
 }

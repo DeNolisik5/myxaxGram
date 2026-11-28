@@ -403,6 +403,14 @@ sub_once(
     "R.drawable.outline_header_search",
 )
 
+# Plugin engine integration: exteraless UItem carries a SettingItem reference.
+sub_once(
+    "TMessagesProj/src/main/java/org/telegram/ui/Components/UItem.java",
+    "    public boolean hideDivider;\n",
+    "    public boolean hideDivider;\n"
+    "    public app.exteraless.plugins.models.SettingItem settingItem;\n",
+)
+
 print("patched files:")
 for rel in changed:
     print(f"  {rel}")

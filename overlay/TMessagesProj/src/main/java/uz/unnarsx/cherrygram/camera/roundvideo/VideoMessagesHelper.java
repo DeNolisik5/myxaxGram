@@ -20,7 +20,7 @@ public class VideoMessagesHelper {
     public void updateCameraXFlash(Object view) {}
     public void switchCameraX(Object view) {}
     public void createDualCameraX(Object view, SurfaceTexture[] textures) {}
-    public Object createFlashConfigurator(Object view) { return null; }
+    public boolean createFlashConfigurator(Object view) { return false; }
     public void destroy() {}
     public void bindCamera(Object controller) {}
     public boolean isWaitingForCamera() { return false; }

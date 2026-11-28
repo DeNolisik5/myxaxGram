@@ -11,4 +11,14 @@ public class CherryZoomSliderView extends FrameLayout {
         super(context);
     }
     public void hideImmediately() {}
+    public void setLiquidGlassBackground(Object a, Object b) {}
+    public void setExposureCompensation(float value) {}
+    public void setExposureCompensation(Float value) {}
+    public boolean isExposureCompensationSupported() { return false; }
+    public boolean isInitiated() { return false; }
+    public void collapse() {}
+    public void setOnPresetSelectedListener(Object l) {}
+    public void setMaxWidth(int w) {}
+    public void setMaxHeight(int h) {}
+    public void unbindCamera() {}
 }

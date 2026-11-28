@@ -88,7 +88,7 @@ final class PluginUiItem extends UItem {
                              UniversalRecyclerView listView) {
             TextCheckCell cell = (TextCheckCell) view;
             cell.setEnabled(item.enabled, null);
-            try { cell.setIcon(0); } catch (Throwable ignore) {}
+            try { cell.getClass().getMethod("setIcon", int.class).invoke(cell, 0); } catch (Throwable ignore) {}
             cell.setTextAndCheck(item.text, item.checked, divider);
         }
 

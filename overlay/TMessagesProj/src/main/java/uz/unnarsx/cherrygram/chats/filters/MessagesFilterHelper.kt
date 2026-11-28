@@ -40,4 +40,10 @@ object MessagesFilterHelper {
 
     @JvmStatic
     fun getExcludedChatsCount(): Int = 0
+
+    @JvmStatic
+    fun getArrayList(list: ArrayList<Long>?): ArrayList<String> = ArrayList()
+
+    @JvmStatic
+    fun saveArrayList(values: ArrayList<String>?, target: ArrayList<Long>?) {}
 }

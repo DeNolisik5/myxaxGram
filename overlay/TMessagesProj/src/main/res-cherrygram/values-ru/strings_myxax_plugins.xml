@@ -208,4 +208,6 @@
     <string name="PluginsImportInvalid">Это не резервная копия плагинов</string>
     <string name="PluginsRetryHooks">Повторить хуки</string>
     <string name="PluginsHooksBrokenInfo">Приложение дважды упало при запуске движка хуков, поэтому хуки плагинов были отключены. Нажмите, чтобы попробовать снова — это подействует после перезапуска.</string>
+    <string name="CGP_Plugins">Плагины</string>
+    <string name="CGP_Plugins_Desc">Управление Python-плагинами</string>
 </resources>

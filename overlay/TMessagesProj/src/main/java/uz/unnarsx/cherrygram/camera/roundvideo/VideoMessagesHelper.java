@@ -8,7 +8,7 @@ public class VideoMessagesHelper {
     public static final VideoMessagesHelper INSTANCE = new VideoMessagesHelper();
     public static VideoMessagesHelper getInstance() { return INSTANCE; }
 
-    public Object cameraXController;
+    public uz.unnarsx.cherrygram.camera.CameraXController cameraXController;
 
     public boolean isRoundVideo() { return false; }
     public void setRoundVideo(boolean v) {}
@@ -30,4 +30,7 @@ public class VideoMessagesHelper {
     public boolean isExposureCompensationSupported() { return false; }
     public void setExposureCompensation(float v) {}
     public void setExposureCompensation(Float v) {}
+    public void prepareCameraSwitch(Object view) {}
+    public static int getCameraXFpsRange() { return 30; }
+    public int getCameraXFpsRangeInstance() { return 30; }
 }

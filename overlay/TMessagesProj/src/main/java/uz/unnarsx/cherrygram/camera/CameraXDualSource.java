@@ -21,4 +21,10 @@ public class CameraXDualSource {
         public Size getResolution() { return new Size(720, 1280); }
         public void close() {}
     }
+    public void setOnMainCameraChanged(Runnable r) {}
+    public void setOnMainCameraChanged(Object r) {}
+    public float getMainExposureValue() { return 0f; }
+    public void setOnError(Runnable r) {}
+    public void setOnError(Object r) {}
+    public Object getController() { return null; }
 }

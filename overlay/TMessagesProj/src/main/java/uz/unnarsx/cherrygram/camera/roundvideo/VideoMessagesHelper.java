@@ -31,6 +31,6 @@ public class VideoMessagesHelper {
     public void setExposureCompensation(float v) {}
     public void setExposureCompensation(Float v) {}
     public void prepareCameraSwitch(Object view) {}
-    public static int getCameraXFpsRange() { return 30; }
-    public int getCameraXFpsRangeInstance() { return 30; }
+    public static android.util.Range<Integer> getCameraXFpsRange() { return new android.util.Range<>(30, 30); }
+    public android.util.Range<Integer> getCameraXFpsRangeInstance() { return new android.util.Range<>(30, 30); }
 }

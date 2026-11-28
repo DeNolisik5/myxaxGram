@@ -10,4 +10,5 @@ public class CherryZoomSliderView extends FrameLayout {
     public CherryZoomSliderView(Context context, Theme.ResourcesProvider resourcesProvider, boolean b) {
         super(context);
     }
+    public void hideImmediately() {}
 }

@@ -1,9 +1,28 @@
 package uz.unnarsx.cherrygram.camera.roundvideo;
 
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+
 /** Stub for a class missing from the public Cherrygram source at the pinned commit. */
 public class VideoMessagesHelper {
     public static final VideoMessagesHelper INSTANCE = new VideoMessagesHelper();
     public static VideoMessagesHelper getInstance() { return INSTANCE; }
+
+    public Object cameraXController;
+
     public boolean isRoundVideo() { return false; }
     public void setRoundVideo(boolean v) {}
+
+    public void showExposureControls(Object view, boolean show) {}
+    public void checkFlash(Object view) {}
+    public void createSingleCameraX(Object view, SurfaceTexture texture) {}
+    public void destroyCameraX(Object view) {}
+    public void updateCameraXFlash(Object view) {}
+    public void switchCameraX(Object view) {}
+    public void createDualCameraX(Object view, SurfaceTexture[] textures) {}
+    public Object createFlashConfigurator(Object view) { return null; }
+    public void destroy() {}
+    public void bindCamera(Object controller) {}
+    public boolean isWaitingForCamera() { return false; }
+    public Object getController() { return cameraXController; }
 }

@@ -83,4 +83,16 @@ object Extra {
 
     @JvmField
     val Name_ArrTwo6: Array<String> = emptyArray()
+
+    @JvmStatic
+    fun getProfileDC(fragment: Any?, user: Any?, chat: Any?): String = ""
+
+    @JvmStatic
+    fun getRegistrationDate(fragment: Any?, userId: Long, chatId: Long): String = ""
+
+    @JvmStatic
+    fun getCountryByPhone(fragment: Any?, user: Any?, isCurrentUser: Boolean): String = ""
+
+    @JvmStatic
+    fun addBirthdayToCalendar(activity: Any?, userId: Long) {}
 }

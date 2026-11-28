@@ -1,10 +1,18 @@
 package uz.unnarsx.cherrygram.chats.ui;
 
+import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.view.View;
+import android.widget.LinearLayout;
 
+import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.UserConfig;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.ChatActivity;
+import org.telegram.ui.Components.ChatScrimPopupContainerLayout;
+import org.telegram.ui.Components.ReactionsContainerLayout;
 
 /**
  * Stub for a class missing from the public Cherrygram source at the pinned
@@ -32,6 +40,10 @@ public class MessageMenuHelper {
         return false;
     }
 
+    public boolean allowNewMessageMenu(MessageObject messageObject) {
+        return false;
+    }
+
     public boolean showDivider() {
         return false;
     }
@@ -40,7 +52,32 @@ public class MessageMenuHelper {
         return false;
     }
 
+    public long getCloseAnimationDuration() {
+        return 220;
+    }
+
     public void drawCopyInChat(Canvas canvas, View view) {
+    }
+
+    public void createMenu(ChatActivity fragment, View cell, ChatScrimPopupContainerLayout scrimPopupContainerLayout,
+                           ReactionsContainerLayout reactionsLayout, MessageObject messageObject,
+                           ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout) {
+    }
+
+    public void hideMessageView(View view, ChatActivity fragment, ChatActivity.ChatActivityAdapter adapter,
+                                MessageObject messageObject, Activity parentActivity, boolean value) {
+    }
+
+    public void hideMessageView(View view, ChatActivity fragment, ChatActivity.ChatActivityAdapter adapter,
+                                MessageObject messageObject, Activity parentActivity, boolean value, boolean animated) {
+    }
+
+    public void runAfterMenuClosed(Runnable runnable) {
+        if (runnable != null) runnable.run();
+    }
+
+    public static boolean isMenuOnRight(View view, MessageObject messageObject) {
+        return false;
     }
 
     public static int getMessageMenuBackgroundColor(Theme.ResourcesProvider resourcesProvider) {
@@ -49,5 +86,11 @@ public class MessageMenuHelper {
 
     public static int getMessageMenuGapColor(Theme.ResourcesProvider resourcesProvider) {
         return Theme.getColor(Theme.key_actionBarDefaultSubmenuSeparator, resourcesProvider);
+    }
+
+    public static class MaxHeightLinearLayout extends LinearLayout {
+        public MaxHeightLinearLayout(Context context) {
+            super(context);
+        }
     }
 }

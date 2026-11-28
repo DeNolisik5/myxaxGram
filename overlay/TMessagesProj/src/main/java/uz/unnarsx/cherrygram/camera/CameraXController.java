@@ -12,6 +12,10 @@ import java.lang.annotation.RetentionPolicy;
 /** Stub for a class missing from the public Cherrygram source at the pinned commit. */
 public class CameraXController {
 
+    public CameraXController() {}
+    public CameraXController(CameraLifecycle lifecycle, androidx.camera.core.MeteringPointFactory mpf, androidx.camera.core.Preview.SurfaceProvider sp) {}
+    public interface InitCallback { void onInit(); }
+
     public static final int EFFECT_NONE = 0;
     public static final int CAMERA_NONE = 0;
     public static final int CAMERA_WIDE = 1;
@@ -24,18 +28,24 @@ public class CameraXController {
     @Retention(RetentionPolicy.SOURCE)
     public @interface EffectFacing {}
 
-    public static class CameraLifecycle {
-        public boolean isDestroyed() { return true; }
-        public void start() {}
-        public void pause() {}
+    public static class CameraLifecycle implements androidx.lifecycle.LifecycleOwner {
+        private final androidx.lifecycle.LifecycleRegistry registry = new androidx.lifecycle.LifecycleRegistry(this);
+        public CameraLifecycle() {
+            registry.setCurrentState(androidx.lifecycle.Lifecycle.State.CREATED);
+        }
+        @Override
+        public androidx.lifecycle.Lifecycle getLifecycle() { return registry; }
+        public boolean isDestroyed() { return registry.getCurrentState() == androidx.lifecycle.Lifecycle.State.DESTROYED; }
+        public void start() { registry.setCurrentState(androidx.lifecycle.Lifecycle.State.RESUMED); }
+        public void pause() { registry.setCurrentState(androidx.lifecycle.Lifecycle.State.STARTED); }
     }
 
     public static boolean hasGoodCamera(Context context) { return false; }
 
     public boolean isInitiated() { return false; }
     public void bindUseCasesKeepingZoom() {}
-    public String setNextFlashMode() { return "off"; }
-    public String getCurrentFlashMode() { return "off"; }
+    public int setNextFlashMode() { return 0; }
+    public int getCurrentFlashMode() { return 0; }
     public boolean isFlashAvailable() { return false; }
     public void setZoom(float value) {}
     public float resetZoom() { return 1f; }
@@ -89,6 +99,7 @@ public class CameraXController {
     public void checkFlash(Object v) {}
     public void render(int a) {}
     public void cancel() {}
+    public void initCamera(android.content.Context ctx, boolean b, Runnable cb) { if (cb != null) cb.run(); }
     public void initCamera(android.content.Context ctx, boolean b, Object cb) {}
     public void onCameraFrame(int a) {}
     public boolean isActive() { return false; }

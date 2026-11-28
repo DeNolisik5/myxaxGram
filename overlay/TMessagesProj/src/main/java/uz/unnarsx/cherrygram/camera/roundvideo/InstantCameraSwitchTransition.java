@@ -10,7 +10,10 @@ public class InstantCameraSwitchTransition extends View {
     public InstantCameraSwitchTransition(int a) { super(null); }
     public boolean isActive() { return false; }
     public boolean onCameraFrame(int texture) { return false; }
-    public void render(int texture) {}
+    public boolean render(int texture) { return true; }
     public boolean isWaitingForCamera() { return false; }
     public int getNextFrameDelayMs() { return 16; }
+    public void destroy() {}
+    public boolean begin(int texture, boolean toFront) { return false; }
+    public void cancel() {}
 }

@@ -17,8 +17,13 @@ public class CameraXDualSource {
 
     public void close() {}
 
-    public static class Session {
+    public static class Session extends org.telegram.messenger.camera.CameraSessionWrapper {
+        public Session() { super(null); }
         public Size getResolution() { return new Size(720, 1280); }
+        @Override
+        public android.util.Size getDisplaySize() { return new Size(720, 1280); }
+        @Override
+        public void destroy(boolean async, Runnable before, Runnable after) { if (after != null) after.run(); }
         public void close() {}
     }
     public void setOnMainCameraChanged(Runnable r) {}
@@ -26,5 +31,9 @@ public class CameraXDualSource {
     public float getMainExposureValue() { return 0f; }
     public void setOnError(Runnable r) {}
     public void setOnError(Object r) {}
-    public Object getController() { return null; }
+    public uz.unnarsx.cherrygram.camera.CameraXController getController() { return null; }
+    public void release() {}
+    public void setMainFront(boolean front) {}
+    public interface OpenCallback { void onOpen(Object session); }
+    public Session open(boolean front, SurfaceTexture surfaceTexture, OpenCallback callback) { return null; }
 }

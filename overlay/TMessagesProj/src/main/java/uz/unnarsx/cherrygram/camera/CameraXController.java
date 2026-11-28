@@ -103,7 +103,6 @@ public class CameraXController {
     public int getNextFrameDelayMs() { return 16; }
     public int getCameraXFpsRange() { return 30; }
     public int getCameraEffect() { return 0; }
-    public org.telegram.messenger.camera.Size getDisplaySize() { return new org.telegram.messenger.camera.Size(1280,720); }
     public int getDisplayOrientation() { return 0; }
     public java.util.List<android.util.Size> getAvailableVideoSizes() { return new java.util.ArrayList<>(); }
     public void closeCamera() {}

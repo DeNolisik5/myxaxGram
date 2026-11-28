@@ -4,4 +4,6 @@ package uz.unnarsx.cherrygram.camera;
 public class CameraXUtils {
     public static boolean isCurrentCameraCameraX() { return false; }
     public static boolean isCameraXSupported() { return false; }
+    public static boolean isCurrentCameraNotCameraX() { return true; }
+    public static boolean isCurrentCameraCamera2() { return false; }
 }

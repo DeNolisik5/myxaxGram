@@ -25,4 +25,9 @@ public class VideoMessagesHelper {
     public void bindCamera(Object controller) {}
     public boolean isWaitingForCamera() { return false; }
     public Object getController() { return cameraXController; }
+    public static boolean isCamera60Fps() { return false; }
+    public static java.util.List<android.util.Size> getAvailableVideoSizes() { return new java.util.ArrayList<>(); }
+    public boolean isExposureCompensationSupported() { return false; }
+    public void setExposureCompensation(float v) {}
+    public void setExposureCompensation(Float v) {}
 }

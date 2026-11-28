@@ -408,18 +408,28 @@ sub_once(
     "TMessagesProj/src/main/java/org/telegram/ui/Components/UItem.java",
     "    public boolean hideDivider;\n",
     "    public boolean hideDivider;\n"
+    "    public boolean multiline;\n"
     "    public app.exteraless.plugins.models.SettingItem settingItem;\n",
 )
 sub_once(
     "TMessagesProj/src/main/java/org/telegram/ui/Components/UItem.java",
     "public class UItem extends AdapterWithDiffUtils.Item {",
-    "public class UItem extends AdapterWithDiffUtils.Item {\n\n"
+    "public class UItem extends AdapterWithDiffUtils.Item implements Cloneable {\n\n"
     "    public UItem copy() {\n"
     "        try {\n"
     "            return (UItem) super.clone();\n"
     "        } catch (Exception e) {\n"
     "            return this;\n"
     "        }\n"
+    "    }\n\n"
+    "    public UItem setIcon(int iconResId) { this.iconResId = iconResId; return this; }\n"
+    "    public UItem setValue(CharSequence value) { this.textValue = value; return this; }\n"
+    "    public UItem setMultiline(boolean multiline) { this.multiline = multiline; return this; }\n"
+    "    public static UItem asCheck(int id, CharSequence text, CharSequence value, boolean multiline) {\n"
+    "        UItem i = UItem.asCheck(id, text);\n"
+    "        i.textValue = value;\n"
+    "        i.multiline = multiline;\n"
+    "        return i;\n"
     "    }",
 )
 

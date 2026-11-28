@@ -79,4 +79,29 @@ public class CameraXController {
     public void setOnMainCameraChanged(Object l) {}
     public void setOnError(Object l) {}
     public void setLiquidGlassBackground(Object a, Object b) {}
+    public boolean isCamera60Fps() { return false; }
+    public void scaleZoom(float scale) {}
+    public void prepareForCameraChange() {}
+    public void destroy() {}
+    public void bindCamera(Object c) {}
+    public boolean isWaitingForCamera() { return false; }
+    public void loadCameraXSizes() {}
+    public void checkFlash(Object v) {}
+    public void render(int a) {}
+    public void cancel() {}
+    public void initCamera(android.content.Context ctx, boolean b, Object cb) {}
+    public void onCameraFrame(int a) {}
+    public boolean isActive() { return false; }
+    public int getNextFrameDelayMs() { return 16; }
+    public int getCameraXFpsRange() { return 30; }
+    public int getCameraEffect() { return 0; }
+    public float getMainExposureValue() { return 0f; }
+    public android.util.Size getDisplaySize() { return new android.util.Size(1280,720); }
+    public int getDisplayOrientation() { return 0; }
+    public java.util.List<android.util.Size> getAvailableVideoSizes() { return new java.util.ArrayList<>(); }
+    public void closeCamera() {}
+    public void setZoomRatio(float r) {}
+    public void prepareCameraSwitch(Object v) {}
+    public void begin(int a, boolean b) {}
+    public void setOnSurfaceTextureUpdated(Object l) {}
 }

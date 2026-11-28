@@ -91,6 +91,28 @@ rm -rf "$DST_MAIN/java/app/exteraless/plugins/menus"
 rm -f  "$DST_MAIN/java/app/exteraless/plugins/ui/components/PluginAiReview.java" \
        "$DST_MAIN/java/app/exteraless/plugins/ui/components/PluginReviewTools.java"
 
+# exteraless plugin code references NotificationCenter constants that do not
+# exist in Cherrygram. Replace them with stable local literals.
+python3 - "$DST_MAIN" <<'PY'
+import pathlib, sys
+root = pathlib.Path(sys.argv[1])
+repls = {
+    'NotificationCenter.pluginIsNotResponding': '9001',
+    'NotificationCenter.pluginSettingsRegistered': '9002',
+    'NotificationCenter.pluginSettingsUnregistered': '9003',
+    'NotificationCenter.pluginsUpdated': '9004',
+    'NotificationCenter.pluginMenuItemsUpdated': '9005',
+}
+for p in root.rglob('*.java'):
+    text = p.read_text(encoding='utf-8', errors='replace')
+    new = text
+    for k, v in repls.items():
+        new = new.replace(k, v)
+    if new != text:
+        p.write_text(new, encoding='utf-8')
+PY
+
+
 log "Applying overlay"
 cp -R "$REPO_DIR/overlay/TMessagesProj/." "$SRC/TMessagesProj/"
 

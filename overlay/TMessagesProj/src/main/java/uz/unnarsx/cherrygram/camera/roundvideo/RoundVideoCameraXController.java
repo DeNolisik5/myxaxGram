@@ -5,7 +5,7 @@ import android.content.Context;
 /** Stub for a class missing from the public Cherrygram source at the pinned commit. */
 public class RoundVideoCameraXController {
     public RoundVideoCameraXController(Object... args) {}
-    public Object getZoomController() { return null; }
+    public uz.unnarsx.cherrygram.camera.CherryZoomSliderView.ZoomController getZoomController() { return null; }
     public boolean isCurrentCameraCameraX() { return false; }
     public void destroy() {}
     public void cancel() {}

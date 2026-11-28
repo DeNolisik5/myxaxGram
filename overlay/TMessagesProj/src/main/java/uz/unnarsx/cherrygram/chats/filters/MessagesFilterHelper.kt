@@ -34,4 +34,10 @@ object MessagesFilterHelper {
     fun spoilerText(messageObject: MessageObject?, text: String?): String {
         return text ?: ""
     }
+
+    @JvmStatic
+    fun getExcludedList(): ArrayList<Long> = ArrayList()
+
+    @JvmStatic
+    fun getExcludedChatsCount(): Int = 0
 }

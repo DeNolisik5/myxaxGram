@@ -97,6 +97,9 @@ object Extra {
     fun getCountryByPhone(fragment: Any?, user: Any?, isCurrentUser: Boolean): String = ""
 
     @JvmStatic
+    fun getCountryByPhone(fragment: Any?, user: Any?): String = ""
+
+    @JvmStatic
     fun addBirthdayToCalendar(activity: Any?, userId: Long) {}
 
     @JvmStatic

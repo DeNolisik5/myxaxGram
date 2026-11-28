@@ -8,8 +8,8 @@ import androidx.annotation.NonNull;
 public class RoundVideoCameraXController extends RoundVideoCameraSource {
     public RoundVideoCameraXController(Object... args) {}
 
-    public Object getZoomController() { return null; }
-    public Object getCameraXController() { return null; }
+    public uz.unnarsx.cherrygram.camera.CherryZoomSliderView.ZoomController getZoomController() { return null; }
+    public uz.unnarsx.cherrygram.camera.CameraXController getCameraXController() { return null; }
     public boolean isCurrentCameraCameraX() { return false; }
     public void destroy() {}
     public void cancel() {}

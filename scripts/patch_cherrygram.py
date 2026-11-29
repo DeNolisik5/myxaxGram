@@ -325,7 +325,11 @@ sub_once(
     """    private void initCG() {
         // Starts the Python engine; the controller does the heavy work in the
         // background so the first frame is not delayed.
-        PluginsController.getInstance().init(applicationContext);
+        try {
+            PluginsController.getInstance().init(applicationContext);
+        } catch (Throwable t) {
+            android.util.Log.e("myxaxGram", "PluginsController.init failed", t);
+        }
         KaboomWidget.forceUpdateKaboomWidgets(applicationContext);""",
 )
 

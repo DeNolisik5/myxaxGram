@@ -1,4 +1,4 @@
-# myxaxGram
+# myxaxGram ПОКА НЕ РАБОТАЕТ, ВЫЛЕТАЕТ!!!!
 
 **myxaxGram** — форк [Cherrygram](https://github.com/arsLan4k1390/Cherrygram) (Telegram 13.1.1 / Cherrygram 11.4.0) с интеграцией движка Python-плагинов [exteraless](https://github.com/exteraless/exteraless).
 
